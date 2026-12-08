@@ -12,13 +12,8 @@ datetime display in
 ```sh
 git clone https://github.com/scarf005/iso8601.git
 cd iso8601
-deno task dev
-```
-
-### How to test
-
-```sh
-deno test
+pnpm install
+pnpm dev
 ```
 
 ## About
