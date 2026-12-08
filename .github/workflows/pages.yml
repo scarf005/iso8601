@@ -2,7 +2,7 @@ name: Publish on GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -10,9 +10,6 @@ permissions:
   id-token: write
 
 concurrency: pages
-
-env:
-  DENO_DIR: /home/runner/.cache/deno
 
 jobs:
   build:
@@ -22,19 +19,17 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
 
-      - name: Cache Deno dependencies
-        uses: actions/cache@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          path: ${{ env.DENO_DIR }}
-          key: ${{ hashFiles('deno.lock') }}
+          node-version: "24"
+          cache: true
 
-      - name: Setup Deno environment
-        uses: denoland/setup-deno@v1
-        with:
-          deno-version: v1.x
+      - name: Check source files
+        run: vp check
 
       - name: Build site
-        run: deno task build
+        run: vp build
 
       - name: Setup Pages
         uses: actions/configure-pages@v3
@@ -42,7 +37,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v2
         with:
-          path: 'dist'
+          path: "dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
