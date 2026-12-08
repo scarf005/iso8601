@@ -1,1 +1,1 @@
-/// <reference types="npm:vite@5.2.11/client" />
+/// <reference types="vite/client" />
